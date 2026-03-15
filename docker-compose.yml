@@ -1,0 +1,22 @@
+# Phase 1: Local PostgreSQL for tester_kin
+# Run: docker compose up -d
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: tester_kin_db
+    environment:
+      POSTGRES_USER: tester_kin
+      POSTGRES_PASSWORD: tester_kin_dev
+      POSTGRES_DB: tester_kin
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tester_kin -d tester_kin"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
