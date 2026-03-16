@@ -9,7 +9,7 @@ services:
       POSTGRES_PASSWORD: tester_kin_dev
       POSTGRES_DB: tester_kin
     ports:
-      - "5432:5432"
+      - "5435:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:

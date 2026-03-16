@@ -1,2 +1,3 @@
-// Agent stubs — to be implemented per SYSTEM_DESIGN.md §3
-export { supervisorAgent } from "./supervisor.js";
+export { Supervisor } from "./supervisor.js";
+export { UrlCrawler } from "./urlCrawler.js";
+export * from "./types.js";
